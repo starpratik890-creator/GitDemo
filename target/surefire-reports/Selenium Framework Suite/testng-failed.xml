@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="2" parallel="methods" name="Failed suite [Selenium Framework Suite]" guice-stage="DEVELOPMENT" verbose="0">
+  <listeners>
+    <listener class-name="com.framework.utils.TestListener"/>
+    <listener class-name="com.framework.utils.RetryListener"/>
+  </listeners>
+  <test thread-count="2" parallel="methods" name="Smoke Tests(failed)" verbose="0">
+    <groups>
+      <run>
+        <include name="smoke"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.framework.tests.LoginTest">
+        <methods>
+          <include name="testLockedOutUserLogin"/>
+          <include name="testSuccessfulLogin"/>
+          <include name="beforeSuite"/>
+          <include name="tearDown"/>
+          <include name="setUp"/>
+          <include name="afterSuite"/>
+        </methods>
+      </class> <!-- com.framework.tests.LoginTest -->
+    </classes>
+  </test> <!-- Smoke Tests(failed) -->
+  <test thread-count="2" parallel="methods" name="Regression Tests(failed)" verbose="0">
+    <groups>
+      <run>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.framework.tests.CheckoutTest">
+        <methods>
+          <include name="testCheckoutValidation_EmptyFirstName"/>
+          <include name="testCheckoutValidation_EmptyZip"/>
+          <include name="loginAndAddProduct"/>
+          <include name="testSuccessfulCheckout"/>
+          <include name="testCancelCheckoutStepTwo"/>
+          <include name="beforeSuite"/>
+          <include name="testCheckoutValidation_EmptyLastName"/>
+          <include name="tearDown"/>
+          <include name="setUp"/>
+          <include name="afterSuite"/>
+        </methods>
+      </class> <!-- com.framework.tests.CheckoutTest -->
+      <class name="com.framework.tests.LoginTest">
+        <methods>
+          <include name="testLogout"/>
+          <include name="testLockedOutUserLogin"/>
+          <include name="testSuccessfulLogin"/>
+          <include name="beforeSuite"/>
+          <include name="testMissingUsername"/>
+          <include name="tearDown"/>
+          <include name="testLoginWithInvalidCredentials"/>
+          <include name="testMissingPassword"/>
+          <include name="setUp"/>
+          <include name="afterSuite"/>
+        </methods>
+      </class> <!-- com.framework.tests.LoginTest -->
+      <class name="com.framework.tests.InventoryTest">
+        <methods>
+          <include name="testSortByPriceHighToLow"/>
+          <include name="testSortByNameAZ"/>
+          <include name="testSortByNameZA"/>
+          <include name="testClickProductOpensDetail"/>
+          <include name="testInventoryPageLoads"/>
+          <include name="testAddItemToCart"/>
+          <include name="beforeSuite"/>
+          <include name="tearDown"/>
+          <include name="testSortByPriceLowToHigh"/>
+          <include name="setUp"/>
+          <include name="testAddMultipleItemsToCart"/>
+          <include name="loginBeforeEachTest"/>
+          <include name="afterSuite"/>
+        </methods>
+      </class> <!-- com.framework.tests.InventoryTest -->
+      <class name="com.framework.tests.CartTest">
+        <methods>
+          <include name="testProductAppearsInCart"/>
+          <include name="testMultipleProductsInCart"/>
+          <include name="testRemoveItemFromCart"/>
+          <include name="beforeSuite"/>
+          <include name="tearDown"/>
+          <include name="testContinueShoppingFromCart"/>
+          <include name="loginBeforeEachTest"/>
+          <include name="testEmptyCartOnFirstVisit"/>
+          <include name="setUp"/>
+          <include name="afterSuite"/>
+        </methods>
+      </class> <!-- com.framework.tests.CartTest -->
+    </classes>
+  </test> <!-- Regression Tests(failed) -->
+</suite> <!-- Failed suite [Selenium Framework Suite] -->

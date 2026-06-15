@@ -1,0 +1,4 @@
+com\framework\tests\CartTest.class
+com\framework\tests\CheckoutTest.class
+com\framework\tests\LoginTest.class
+com\framework\tests\InventoryTest.class
